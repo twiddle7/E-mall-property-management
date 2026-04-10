@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Dashboard — PropMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #080b12;
+  --surface:    #0f1420;
+  --surface2:   #161d2e;
+  --surface3:   #1c2540;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.12);
+  --blue:       #4f7bff;
+  --blue-glow:  rgba(79,123,255,0.15);
+  --green:      #2de8a0;
+  --green-glow: rgba(45,232,160,0.13);
+  --red:        #ff5f5f;
+  --red-glow:   rgba(255,95,95,0.13);
+  --text:       #dde3f0;
+  --text2:      #8b95a9;
+  --text3:      #535e72;
+  --sw:         256px;
+  --r:          16px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sw);
+  min-height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 14px;
+  position: fixed;
+  top: 0; left: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.brand-mark {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 18px var(--blue-glow);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 17px; font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.brand-name em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-section {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--text3);
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  color: var(--text2);
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  margin-bottom: 2px;
+  transition: all 0.16s ease;
+  position: relative;
+}
+
+.nav a .ico {
+  width: 30px; height: 30px;
+  background: var(--surface2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: background 0.16s;
+}
+
+.nav a:hover { color: var(--text); background: var(--surface2); }
+.nav a:hover .ico { background: var(--surface3); }
+
+.nav a.active { color: var(--blue); background: var(--blue-glow); }
+.nav a.active .ico { background: rgba(79,123,255,0.2); }
+.nav a.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 18px;
+  background: var(--blue);
+  border-radius: 0 3px 3px 0;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  padding: 16px 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--text3);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--green);
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.main {
+  margin-left: var(--sw);
+  flex: 1;
+  padding: 36px 40px;
+  animation: rise 0.35s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.page-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 28px; font-weight: 900;
+  letter-spacing: -0.6px;
+}
+
+.page-sub { font-size: 13px; color: var(--text2); margin-top: 5px; }
+
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 40px;
+  padding: 8px 16px;
+  font-size: 12px; font-weight: 600; color: var(--text2);
+}
+
+.chip-pulse {
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulsate 2s infinite;
+}
+
+@keyframes pulsate {
+  0%   { box-shadow: 0 0 0 0 rgba(45,232,160,0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(45,232,160,0); }
+  100% { box-shadow: 0 0 0 0 rgba(45,232,160,0); }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 22px 22px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--border2);
+  box-shadow: 0 10px 36px rgba(0,0,0,0.35);
+}
+
+.stat-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.stat-lbl {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text2);
+}
+
+.stat-ico {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+}
+
+.stat.c-blue  .stat-ico { background: var(--blue-glow); }
+.stat.c-green .stat-ico { background: var(--green-glow); }
+.stat.c-red   .stat-ico { background: var(--red-glow); }
+
+.stat-val {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 50px; font-weight: 900;
+  line-height: 1; letter-spacing: -2px;
+  margin-bottom: 7px;
+}
+
+.stat.c-blue  .stat-val { color: var(--blue); }
+.stat.c-green .stat-val { color: var(--green); }
+.stat.c-red   .stat-val { color: var(--red); }
+
+.stat-hint { font-size: 12px; color: var(--text3); }
+
+.stat-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.stat:hover .stat-bar { opacity: 1; }
+.stat.c-blue  .stat-bar { background: linear-gradient(90deg, var(--blue), transparent); }
+.stat.c-green .stat-bar { background: linear-gradient(90deg, var(--green), transparent); }
+.stat.c-red   .stat-bar { background: linear-gradient(90deg, var(--red), transparent); }
+
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sec-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 18px; font-weight: 800;
+}
+
+.sec-link {
+  font-size: 13px; color: var(--blue);
+  text-decoration: none; font-weight: 600;
+  display: flex; align-items: center; gap: 4px;
+  transition: gap 0.15s;
+}
+.sec-link:hover { gap: 8px; }
+
+.tbl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+thead th {
+  background: var(--surface2);
+  padding: 11px 20px;
+  text-align: left;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--text3);
+}
+
+tbody tr { transition: background 0.14s; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+tbody td {
+  padding: 13px 20px;
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.cell-id {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--text3);
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+
+.pill-g {
+  background: var(--green-glow); color: var(--green);
+  border: 1px solid rgba(45,232,160,0.22);
+}
+
+.pill-r {
+  background: var(--red-glow); color: var(--red);
+  border: 1px solid rgba(255,95,95,0.22);
+}
+
+.pill-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">🏢</div>
+    <div class="brand-name">Prop<em>MS</em></div>
+  </div>
+  <div class="nav-section">Main Menu</div>
+  <nav class="nav">
+    <a href="/" class="active"><span class="ico">⊞</span> Dashboard</a>
+    <a href="/property"><span class="ico">🏠</span> Properties</a>
+    <a href="/tenant"><span class="ico">👤</span> Tenants</a>
+  </nav>
+  <div class="sidebar-foot">
+    <span class="live-dot"></span> System Online &nbsp;·&nbsp; v1.0
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Dashboard</div>
+      <div class="page-sub">Property portfolio at a glance</div>
+    </div>
+    <div class="chip">
+      <span class="chip-pulse"></span> Live Data
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat c-blue">
+      <div class="stat-top">
+        <div class="stat-lbl">Total Units</div>
+        <div class="stat-ico">🏢</div>
+      </div>
+      <div class="stat-val">{{total}}</div>
+      <div class="stat-hint">All registered properties</div>
+      <div class="stat-bar"></div>
+    </div>
+    <div class="stat c-green">
+      <div class="stat-top">
+        <div class="stat-lbl">Available</div>
+        <div class="stat-ico">✅</div>
+      </div>
+      <div class="stat-val">{{available}}</div>
+      <div class="stat-hint">Ready to rent out</div>
+      <div class="stat-bar"></div>
+    </div>
+    <div class="stat c-red">
+      <div class="stat-top">
+        <div class="stat-lbl">Occupied</div>
+        <div class="stat-ico">🔑</div>
+      </div>
+      <div class="stat-val">{{occupied}}</div>
+      <div class="stat-hint">Currently tenanted</div>
+      <div class="stat-bar"></div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <div class="sec-title">Recent Properties</div>
+    <a class="sec-link" href="/property">View all →</a>
+  </div>
+
+  <div class="tbl-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in properties %}
+        <tr>
+          <td><span class="cell-id">#{{ p[0] }}</span></td>
+          <td>{{ p[1] }}</td>
+          <td>
+            {% if p[4] == 'Occupied' %}
+              <span class="pill pill-r"><span class="pill-dot"></span>Occupied</span>
+            {% else %}
+              <span class="pill pill-g"><span class="pill-dot"></span>Available</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Properties — PropMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #080b12;
+  --surface:    #0f1420;
+  --surface2:   #161d2e;
+  --surface3:   #1c2540;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.12);
+  --blue:       #4f7bff;
+  --blue-glow:  rgba(79,123,255,0.15);
+  --green:      #2de8a0;
+  --green-glow: rgba(45,232,160,0.13);
+  --red:        #ff5f5f;
+  --red-glow:   rgba(255,95,95,0.13);
+  --text:       #dde3f0;
+  --text2:      #8b95a9;
+  --text3:      #535e72;
+  --sw:         256px;
+  --r:          16px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sw);
+  min-height: 100vh;
+   background: #ffffff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 14px;
+  position: fixed;
+  top: 0; left: 0;
+}
+
+.brand {
+  display: flex; align-items: center; gap: 11px;
+  padding: 0 8px 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.brand-mark {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--blue), var(--green));
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 18px var(--blue-glow);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 17px; font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.brand-name em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-section {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.4px;
+  color: var(--text3);
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+
+.nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px;
+  color: var(--text2);
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  margin-bottom: 2px;
+  transition: all 0.16s ease;
+  position: relative;
+}
+
+.nav a .ico {
+  width: 30px; height: 30px;
+  background: var(--surface2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: background 0.16s;
+}
+
+.nav a:hover { color: var(--text); background: var(--surface2); }
+.nav a:hover .ico { background: var(--surface3); }
+.nav a.active { color: var(--blue); background: var(--blue-glow); }
+.nav a.active .ico { background: rgba(79,123,255,0.2); }
+.nav a.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 18px;
+  background: var(--blue);
+  border-radius: 0 3px 3px 0;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  padding: 16px 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--text3);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--green);
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.main {
+  margin-left: var(--sw);
+  flex: 1;
+  padding: 36px 40px;
+  animation: rise 0.35s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.topbar {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.page-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 28px; font-weight: 900;
+  letter-spacing: -0.6px;
+}
+
+.page-sub { font-size: 13px; color: var(--text2); margin-top: 5px; }
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 26px;
+  margin-bottom: 28px;
+}
+
+.form-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 15px; font-weight: 800;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.form-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 16px;
+  background: var(--blue);
+  border-radius: 2px;
+}
+
+.form-row {
+  display: flex; gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.fg {
+  display: flex; flex-direction: column; gap: 6px;
+  flex: 1; min-width: 140px;
+}
+
+.fg label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text2);
+}
+
+.fg input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.fg input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-glow);
+}
+
+.fg input::placeholder { color: var(--text3); }
+
+.btn-primary {
+  padding: 10px 22px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s, box-shadow 0.18s;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px var(--blue-glow);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px var(--blue-glow);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sec-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 18px; font-weight: 800;
+}
+
+.tbl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+thead th {
+  background: var(--surface2);
+  padding: 11px 20px;
+  text-align: left;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--text3);
+}
+
+tbody tr { transition: background 0.14s; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+tbody td {
+  padding: 13px 20px;
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.cell-id {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--text3);
+}
+
+.cell-rent {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800; font-size: 15px;
+  color: var(--green);
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+
+.pill-g {
+  background: var(--green-glow); color: var(--green);
+  border: 1px solid rgba(45,232,160,0.22);
+}
+
+.pill-r {
+  background: var(--red-glow); color: var(--red);
+  border: 1px solid rgba(255,95,95,0.22);
+}
+
+.pill-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.btn-del {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 13px;
+  background: var(--red-glow);
+  color: var(--red);
+  border: 1px solid rgba(255,95,95,0.22);
+  border-radius: 7px;
+  font-size: 12px; font-weight: 700;
+  text-decoration: none;
+  transition: all 0.16s;
+}
+
+.btn-del:hover {
+  background: rgba(255,95,95,0.22);
+  border-color: rgba(255,95,95,0.4);
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">🏢</div>
+    <div class="brand-name">Prop<em>MS</em></div>
+  </div>
+  <div class="nav-section">Main Menu</div>
+  <nav class="nav">
+    <a href="/"><span class="ico">⊞</span> Dashboard</a>
+    <a href="/property" class="active"><span class="ico">🏠</span> Properties</a>
+    <a href="/tenant"><span class="ico">👤</span> Tenants</a>
+  </nav>
+  <div class="sidebar-foot">
+    <span class="live-dot"></span> System Online &nbsp;·&nbsp; v1.0
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="page-title">Properties</div>
+      <div class="page-sub">Manage and track all your property units</div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-title">Add New Property</div>
+    <form method="POST" action="/add_property">
+      <div class="form-row">
+        <div class="fg">
+          <label>Type</label>
+          <input name="type" placeholder="e.g. Apartment" required>
+        </div>
+        <div class="fg">
+          <label>Size</label>
+          <input name="size" placeholder="e.g. 850 sqft" required>
+        </div>
+        <div class="fg">
+          <label>Rent (₹)</label>
+          <input name="rent" placeholder="e.g. 12000" required>
+        </div>
+        <button class="btn-primary" type="submit">+ Add Property</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="sec-head">
+    <div class="sec-title">All Properties</div>
+  </div>
+
+  <div class="tbl-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Type</th>
+          <th>Size</th>
+          <th>Rent</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in properties %}
+        <tr>
+          <td><span class="cell-id">#{{ p[0] }}</span></td>
+          <td>{{ p[1] }}</td>
+          <td>{{ p[2] }}</td>
+          <td><span class="cell-rent">₹{{ p[3] }}</span></td>
+          <td>
+            {% if p[4] == 'Occupied' %}
+              <span class="pill pill-r"><span class="pill-dot"></span>Occupied</span>
+            {% else %}
+              <span class="pill pill-g"><span class="pill-dot"></span>Available</span>
+            {% endif %}
+          </td>
+          <td>
+            <a class="btn-del" href="/delete_property/{{ p[0] }}">🗑 Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>
